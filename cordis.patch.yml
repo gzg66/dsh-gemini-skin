@@ -1,0 +1,5 @@
+# Gemini Aurora — client-only skin bundle.
+# The Host half is empty; lib/client.js owns the styles and any slot entries.
+- insert:
+    - id: gemini-aurora-skin
+      name: 'dsh-gemini-skin'

@@ -1,0 +1,5 @@
+node_modules/
+wallpapers/
+vendor/
+*.log
+.DS_Store

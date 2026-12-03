@@ -1,0 +1,166 @@
+/* Gemini Aurora — the capsule composer. */
+
+/* ---------------- seat & card ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-seat] {
+  padding-inline: 24px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] {
+  max-width: 820px;
+  margin-inline: auto;
+  border-radius: 28px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#1e1f20, #1e1f20) padding-box,
+    linear-gradient(#333537, #333537) border-box;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition: box-shadow 0.22s var(--ds-ease-in-out);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card]:hover {
+  background:
+    linear-gradient(#1f2022, #1f2022) padding-box,
+    linear-gradient(140deg, #3c4043, #4a4d51) border-box;
+}
+
+/* Focus is a quiet gradient edge: no pulsing glow, so the working state stays
+   the only thing that breathes. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card]:focus-within {
+  background:
+    linear-gradient(#1e1f20, #1e1f20) padding-box,
+    var(--gemini-ring) border-box;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(120, 140, 250, 0.06);
+}
+
+/* Working state: brighter ring and a deeper static halo. Nothing on the
+   capsule animates. An earlier version spun the conic border and pulsed a
+   48px box-shadow, which repainted the whole 820px surface plus its shadow
+   every frame while the agent was streaming. */
+html[data-dsh-gemini][data-dsh-gemini-busy] body[data-ds-dark-theme] [data-composer-card] {
+  background:
+    linear-gradient(#1e1f20, #1e1f20) padding-box,
+    var(--gemini-ring) border-box;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(130, 145, 255, 0.14),
+    0 0 30px rgba(99, 102, 241, 0.18);
+}
+
+/* ---------------- editor type ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] [class*='input'] {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e3e3e3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] [class*='placeholder'] {
+  font-size: 16px;
+  color: #9aa0a6;
+}
+
+/* ---------------- tool row ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] [class*='row'] {
+  gap: 8px;
+}
+
+/* Neutral pills for permission/model chips and the plus control. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button {
+  border-radius: 999px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.18s var(--ds-ease-in-out),
+    box-shadow 0.18s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button:not([class*='add']):not([class*='primary']) {
+  background: #26282a;
+  color: #c4c7c5;
+  border: 1px solid transparent;
+  padding-inline: 12px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button:not([class*='add']):not([class*='primary']):hover {
+  background: #303134;
+  color: #e3e3e3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='add'] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  color: #c4c7c5;
+  border: 1px solid #3c4043;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='add']:hover {
+  background: #26282a;
+  color: #e3e3e3;
+  border-color: #4a4d51;
+}
+
+/* Send: the one saturated gradient button in the composer. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='primary'] {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--gemini-grad);
+  background-size: 160% 160%;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='primary']:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow: 0 6px 22px rgba(120, 110, 250, 0.45);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='primary']:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] button[class*='primary']:disabled {
+  background: #3c4043;
+  color: #9aa0a6;
+  box-shadow: none;
+}
+
+/* Busy spinner rides the same geometry as the send glyph. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] [class*='sendingSpinner'] {
+  color: #ffffff;
+}
+
+/* ---------------- ambient notices and the dock ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] [class*='notice'] {
+  border-radius: 10px;
+  color: #c4c7c5;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-dock] {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+/* Narrow windows: keep the capsule but let the seat breathe less. */
+@media (max-width: 900px) {
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-seat] {
+    padding-inline: 14px;
+  }
+
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-composer-card] {
+    border-radius: 24px;
+  }
+}

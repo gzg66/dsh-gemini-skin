@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Dark Gemini-style sidebar, sparkle and capsule composer with an aurora glow">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4285F4"/>
+      <stop offset=".52" stop-color="#9B72CB"/>
+      <stop offset="1" stop-color="#D96570"/>
+    </linearGradient>
+    <radialGradient id="auroraA" cx="0" cy="0" r="1" gradientTransform="translate(360 40) rotate(24) scale(300 150)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4285F4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraB" cx="0" cy="0" r="1" gradientTransform="translate(500 20) rotate(140) scale(260 140)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B72CB" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#9B72CB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraC" cx="0" cy="0" r="1" gradientTransform="translate(590 90) rotate(180) scale(220 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D96570" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#D96570" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="#131314"/>
+  <rect width="190" height="300" fill="#1E1F20"/>
+  <path d="M40 36c3.3 13 7 16.7 20 20-13 3.3-16.7 7-20 20-3.3-13-7-16.7-20-20 13-3.3 16.7-7 20-20Z" fill="url(#brand)"/>
+  <rect x="30" y="82" width="130" height="30" rx="15" fill="#26282A" stroke="#3C4043"/>
+  <rect x="44" y="93" width="16" height="2" rx="1" fill="#E3E3E3"/>
+  <rect x="50" y="87" width="2" height="14" rx="1" fill="#E3E3E3"/>
+  <rect x="44" y="140" width="48" height="7" rx="3.5" fill="#5F6368" opacity=".6"/>
+  <rect x="30" y="164" width="130" height="28" rx="10" fill="#2B3242"/>
+  <rect x="44" y="174" width="86" height="8" rx="4" fill="#C4C7C5" opacity=".7"/>
+  <rect x="30" y="200" width="118" height="28" rx="10" fill="#1E1F20"/>
+  <rect x="44" y="210" width="70" height="8" rx="4" fill="#9AA0A6" opacity=".55"/>
+  <rect x="30" y="236" width="100" height="28" rx="10" fill="#1E1F20"/>
+  <rect x="44" y="246" width="60" height="8" rx="4" fill="#9AA0A6" opacity=".45"/>
+  <rect x="190" y="0" width="450" height="300" fill="url(#auroraA)"/>
+  <rect x="190" y="0" width="450" height="300" fill="url(#auroraB)"/>
+  <rect x="190" y="0" width="450" height="300" fill="url(#auroraC)"/>
+  <path d="M415 56c7.8 31 16.7 39.9 47.7 47.7-31 7.8-39.9 16.7-47.7 47.7-7.8-31-16.7-39.9-47.7-47.7 31-7.8 39.9-16.7 47.7-47.7Z" fill="url(#brand)"/>
+  <rect x="252" y="184" width="332" height="74" rx="28" fill="#1E1F20" stroke="#3C4043"/>
+  <rect x="276" y="206" width="184" height="10" rx="5" fill="#9AA0A6" opacity=".5"/>
+  <circle cx="292" cy="238" r="14" fill="#26282A" stroke="#3C4043"/>
+  <rect x="286" y="237" width="12" height="2" rx="1" fill="#C4C7C5"/>
+  <rect x="320" y="226" width="96" height="24" rx="12" fill="#26282A"/>
+  <rect x="334" y="234" width="68" height="8" rx="4" fill="#9AA0A6" opacity=".6"/>
+  <circle cx="544" cy="238" r="18" fill="url(#brand)"/>
+  <path d="M539 238h10m-4-4 4 4-4 4" stroke="#131314" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,70 @@
+/* Gemini Aurora — motion.
+ *
+ * Performance contract: only transform/opacity loops run on a large surface.
+ * The earlier working-state animation repainted the 820px composer capsule
+ * (conic-gradient border + a 48px blurred box-shadow) on every frame, and the
+ * hero title animated background-position forever. Both were paint-bound and
+ * showed up as main/raster load while the agent streamed. The working state is
+ * now a static ring, the title is a static gradient, and every decorative loop
+ * stops when the window loses focus or the tab is hidden. */
+
+@keyframes gemini-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(6deg); }
+}
+
+@keyframes gemini-progress {
+  from { background-position: 220% 50%; }
+  to { background-position: -220% 50%; }
+}
+
+@keyframes gemini-aurora-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); opacity: 0.55; }
+  50% { transform: translate3d(1%, 1.5%, 0) scale(1.06); opacity: 0.75; }
+  100% { transform: translate3d(2%, -0.5%, 0) scale(1.03); opacity: 0.6; }
+}
+
+@keyframes gemini-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gemini-menu-in {
+  from { opacity: 0; transform: scale(0.98) translateY(-2px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Message entrance. Kept out of the paused set below: a paused animation with
+   `both` would hold a freshly inserted node at opacity 0 while the window is
+   not focused. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] {
+  animation: gemini-rise 0.26s var(--ds-ease-in-out) both;
+}
+
+/* Decorative loops stop when nobody is looking. Video wallpapers are paused by
+   the client for the same reason. */
+/* A pseudo-element cannot live inside :is() — the whole selector would be
+   dropped — so the paused set is written out. */
+html[data-gemini-paused] body[data-ds-dark-theme] [class*='brandMark']::before,
+html[data-gemini-paused] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox']::before,
+html[data-gemini-paused] body[data-ds-dark-theme] [data-phase='hero']::before,
+html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
+html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dsh-gemini] body[data-ds-dark-theme] [class*='brandMark']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [role='menu'],
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] {
+    animation: none !important;
+  }
+
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero']::before {
+    opacity: 0.3;
+  }
+}

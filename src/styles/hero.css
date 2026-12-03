@@ -1,0 +1,121 @@
+/* Gemini Aurora — the blank-session hero: gradient sparkle, headline, aura. */
+
+/* Aurora backdrop. The main panel is `[data-phase]`; painting the wash on a
+   pseudo element keeps the composer and header above it and adds no DOM. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--gemini-aurora);
+  opacity: 0.7;
+  filter: blur(6px) opacity(var(--gemini-aurora-strength, 1));
+  animation: gemini-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+/* Stack the sparkle above the headline: the host renders the mark and the
+   title in one row; a column reads like Gemini's centered greeting. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='headline'] {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox'] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  flex: none;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox'] > * {
+  opacity: 0 !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox']::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background: var(--gemini-grad);
+  -webkit-mask: var(--gemini-sparkle-mask) center / contain no-repeat;
+  mask: var(--gemini-sparkle-mask) center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(120, 130, 250, 0.45));
+  transform-origin: 50% 50%;
+  animation: gemini-breathe 3s ease-in-out infinite;
+}
+
+/* Headline: Gemini gradient text with a solid fallback colour. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='titleGroup'] {
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='titleGroup'] > span:first-child {
+  font-size: clamp(34px, 4.1vw, 52px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #c7c9ff;
+  background: var(--gemini-grad-text);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='previewBadge'] {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #333537;
+  background: #1e1f20;
+  color: #c4c7c5;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* The hero body keeps the native composer mounts; only its breathing room
+   is Google-spaced. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='stack'] {
+  gap: 34px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero'] [class*='body'] {
+  width: 100%;
+}
+
+/* Workspace chip under the composer: quiet tonal pill. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='workspaceRow'] {
+  justify-content: center;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='workspace'][class*='workspace'] {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #1b1c1e;
+  color: #c4c7c5;
+  padding: 0 12px;
+  height: 30px;
+  font-size: 13px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='workspace'][class*='workspace']:hover {
+  background: #26282a;
+  color: #e3e3e3;
+}

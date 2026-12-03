@@ -1,0 +1,8 @@
+/* Roboto carries the Latin UI; CJK falls back to the host stack via tokens. */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(data:font/woff2;base64,__ROBOTO_DATA__) format('woff2');
+}

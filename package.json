@@ -1,0 +1,55 @@
+{
+  "name": "dsh-gemini-skin",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dark-only Gemini Neural Expressive-inspired skin for the DeepSeek Harness Web GUI.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "src"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "license": "MIT",
+  "author": "gzg66",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "theme",
+    "skin",
+    "gemini",
+    "web-ui"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check index.js && node --check lib/client.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gzg66/dsh-gemini-skin.git"
+  },
+  "homepage": "https://github.com/gzg66/dsh-gemini-skin#readme",
+  "bugs": {
+    "url": "https://github.com/gzg66/dsh-gemini-skin/issues"
+  }
+}

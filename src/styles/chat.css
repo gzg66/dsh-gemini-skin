@@ -1,0 +1,469 @@
+/* Gemini Aurora — conversation: reading column, bubbles, markdown, activity. */
+
+/* ---------------- reading column ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow] {
+  padding-inline: 8px;
+}
+
+/* ---------------- user message ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) {
+  margin-block: 26px 6px;
+}
+
+/* One frame for the whole user turn: images, files, text and references share
+   a single card; the inner bubble is stripped to plain text. */
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [class*='userStack'] {
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #39424e;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(44, 51, 59, 0.94), rgba(37, 43, 50, 0.94));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [class*='userStack'] > [class*='bubble'] {
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  color: #eef1f5;
+  font-size: var(--dsh-content-font-size, 14px);
+  line-height: 1.68;
+  max-width: none;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [data-message-attachments] {
+  gap: 8px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [data-message-attachments] img {
+  border-radius: 12px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [class*='fileCard'] {
+  background: #26282a;
+  border: 1px solid #333537;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']) [class*='referenceSummary'] {
+  color: #9aa0a6;
+  font-size: 12px;
+}
+
+
+/* ---------------- assistant answer ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] {
+  margin-block: 10px 22px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid #242628;
+  background: rgba(25, 26, 28, 0.62);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] :is(p, li) {
+  line-height: 1.75;
+  color: #e3e3e3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] :is(h1, h2, h3) {
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  color: #f1f3f4;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] h2 {
+  font-size: 1.18em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] h3 {
+  font-size: 1.06em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] a {
+  color: #8ab4f8;
+  text-decoration-color: rgba(138, 180, 248, 0.45);
+  text-underline-offset: 3px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] strong {
+  color: #f1f3f4;
+  font-weight: 500;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] blockquote {
+  border-left: 3px solid #4285f4;
+  background: #1b1c1e;
+  border-radius: 0 12px 12px 0;
+  color: #c4c7c5;
+}
+
+/* ---------------- code & diff ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] pre {
+  border-radius: 14px;
+  border: 1px solid #2a2b2e;
+  background: #1b1c1e !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :not(pre) > code {
+  border-radius: 6px;
+  background: #26272a !important;
+  border: 1px solid #2f3134;
+  padding: 0.1em 0.36em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='diffBody'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='diff'] {
+  border-radius: 12px;
+}
+
+/* ---------------- activity cards (tool calls) ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] {
+  position: relative;
+  margin-block: 10px;
+  padding: 8px 12px 10px;
+  border-radius: 14px;
+  border: 1px solid #303236;
+  background: #1c1d1f;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ds-ease-in-out);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:hover {
+  border-color: #3c4043;
+  background: #1d1e20;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] [class*='leading'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(138, 180, 248, 0.12);
+  color: #8ab4f8;
+  flex: none;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] [class*='title'] {
+  font-weight: 500;
+  color: #e3e3e3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] [class*='summary'] {
+  color: #9aa0a6;
+}
+
+/* Running state is driven by the js-maintained busy flag below; a card's own
+   streaming/running marker can outlive the turn, so it must not start motion. */
+
+/* Tool bodies (terminal, diff, read) inside the card. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] [class*='terminalBody'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'] [class*='codeBody'] {
+  border-radius: 10px;
+  margin-top: 8px;
+  background: #101113;
+  border: 1px solid #26282b;
+}
+
+/* ---------------- thinking / reasoning ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='thinkBody'] {
+  border-radius: 14px;
+  border: 1px solid #2a2b2e;
+  background: #1a1b1d;
+  padding: 10px 14px;
+  color: #b6babf;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='summary'][data-streaming],
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-streaming] [class*='summaryText'] {
+  background: var(--gemini-grad-text);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='summaryText'] {
+  color: #c4c7c5;
+}
+
+/* ---------------- turns, commands, notices ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='turnTrigger'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='commandCard'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='contextRow'] {
+  border-radius: 12px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='errorSummary'] {
+  color: #f28b82;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='usagePill'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='statsPill'] {
+  border-radius: 999px;
+  background: #1e1f20;
+  border: 1px solid #2a2b2e;
+}
+
+/* ---------------- message actions ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] [class*='actions'] button,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] [class*='iconButton'] {
+  border-radius: 999px;
+  color: #9aa0a6;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] [class*='actions'] button:hover,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] [class*='iconButton']:hover {
+  color: #e3e3e3;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Command rows are their own ChatNodeKind; give them the same activity-card
+   body as tool calls so a running shell command reads as a Gemini activity. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command-input'] {
+  position: relative;
+  margin-block: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid #2a2c2f;
+  background: #191a1c;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command']:hover,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command-input']:hover {
+  border-color: #3c4043;
+  background: #1d1e20;
+}
+
+/* While the turn runs, every command row keeps a faint Gemini gradient edge;
+   the latest row carries the brighter sweep. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='active']:has([data-sending]) [data-chat-flow-kind='command'] {
+  border-color: #343b4a;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='active']:has([data-sending]) [data-chat-flow-kind='command']::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(90deg, #4285f4, #9b72cb 45%, #d96570 75%, #4285f4);
+  background-size: 220% 100%;
+  animation: gemini-progress 2.2s linear infinite;
+  opacity: 0.85;
+}
+
+/* A touch of Google tracking on the reading column. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] :is(p, li) {
+  letter-spacing: 0.004em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='thinkBody'] {
+  font-size: 13px;
+  line-height: 1.72;
+  letter-spacing: 0.006em;
+}
+
+
+/* Every activity card carries a faint Gemini leading edge. The newest three
+   keep the bright sweep even when the turn is between text stream chunks. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::after {
+  content: '';
+  position: absolute;
+  inset: 0 14px auto 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 180, 248, 0.36), rgba(197, 138, 249, 0.26), transparent);
+  pointer-events: none;
+}
+
+/* Per-command running state, straight from the ToolRow's data-state. A card
+   animates only while its own command is running/preparing; a completed card
+   keeps just the static hairline above. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='running']),
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='running'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='preparing']),
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='preparing'] {
+  border-color: #3a4252;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='running'])::before,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='running']::before,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='preparing'])::before,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='preparing']::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, #4285f4, #9b72cb 45%, #d96570 75%, #4285f4);
+  background-size: 220% 100%;
+  animation: gemini-progress 2.2s linear infinite;
+  opacity: 0.95;
+}
+
+
+/* ---------- Assistant markdown: colour and hierarchy ---------- */
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] h1 {
+  margin: 1.35em 0 0.7em;
+  font-size: 1.5em;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  background: var(--gemini-grad-text);
+  background-size: 160% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #c7c9ff;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] h2 {
+  margin: 1.5em 0 0.65em;
+  padding-left: 12px;
+  font-size: 1.22em;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #eef1f6;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, #4285f4, #9b72cb 55%, #d96570) 1;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] h3 {
+  margin: 1.35em 0 0.55em;
+  font-size: 1.06em;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: #d9c6ff;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] p {
+  margin: 0 0 14px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] :is(ul, ol) {
+  margin: 6px 0 16px;
+  padding-left: 22px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] li {
+  margin: 4px 0;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] li::marker {
+  color: #8ab4f8;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] em {
+  color: #c4c7c5;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] a {
+  color: #8ab4f8;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 180, 248, 0.42);
+  text-underline-offset: 3px;
+}
+
+/* Inline code turns into a lavender chip instead of a grey mono run. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] :not(pre) > code {
+  background: rgba(155, 114, 203, 0.14) !important;
+  border: 1px solid rgba(155, 114, 203, 0.26);
+  color: #dfc9ff;
+  border-radius: 6px;
+  padding: 0.08em 0.4em;
+  font-size: 0.92em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] pre {
+  margin: 14px 0 18px;
+  border: 1px solid #2c2f33;
+  background: #17181a !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] pre code {
+  background: transparent !important;
+  border: 0;
+  color: inherit;
+  font-size: 0.9em;
+}
+
+/* Tables: tonal header, hairlines, a gradient top edge. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] table {
+  width: 100%;
+  margin: 14px 0 20px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #2f3236;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 500;
+  color: #e8eaed;
+  background: linear-gradient(180deg, #24272b, #1f2226);
+  border-bottom: 1px solid #34383d;
+  box-shadow: inset 0 2px 0 -1px rgba(138, 180, 248, 0.5);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] tbody td {
+  padding: 9px 12px;
+  border-top: 1px solid #262a2e;
+  color: #d5d8dc;
+  vertical-align: top;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] tbody tr:hover td {
+  background: rgba(138, 180, 248, 0.05);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] blockquote {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, #4285f4, #9b72cb 50%, #d96570) 1;
+  background: rgba(138, 180, 248, 0.06);
+  border-radius: 0 12px 12px 0;
+  color: #c4c7c5;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] hr {
+  height: 1px;
+  margin: 22px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #3c4043 20%, #5f6368 50%, #3c4043 80%, transparent);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] > :first-child {
+  margin-top: 0;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] > :last-child {
+  margin-bottom: 0;
+}

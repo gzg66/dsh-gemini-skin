@@ -1,0 +1,504 @@
+/* Gemini Aurora — settings section, wallpaper surface and motion tiers. */
+
+/* ---------- settings page ---------- */
+.gm-settings {
+  max-width: 760px;
+  padding: 6px 0 44px;
+}
+
+.gm-settings-head h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #eef1f6;
+}
+
+.gm-settings-head p {
+  margin: 0;
+  color: #9aa0a6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gm-card {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border: 1px solid #2a2b2e;
+  border-radius: 18px;
+  background: #1e1f20;
+}
+
+.gm-card h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #e8eaed;
+}
+
+.gm-card > p {
+  margin: 0 0 10px;
+  color: #80868b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #26282b;
+  font-size: 13px;
+  color: #c4c7c5;
+}
+
+.gm-card h3 + .gm-row {
+  border-top: 0;
+}
+
+.gm-row-label {
+  min-width: 0;
+}
+
+.gm-row-label b {
+  display: block;
+  font-weight: 500;
+  color: #e3e3e3;
+}
+
+.gm-row-label span {
+  display: block;
+  margin-top: 2px;
+  color: #80868b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gm-seg {
+  display: flex;
+  flex: none;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #131314;
+  border: 1px solid #2a2b2e;
+}
+
+.gm-seg button {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: transparent;
+  color: #c4c7c5;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gm-seg button:hover {
+  background: #26282a;
+  color: #e3e3e3;
+}
+
+.gm-seg button.gm-on {
+  background: #303134;
+  color: #ffffff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.gm-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.gm-range input[type='range'] {
+  width: 190px;
+  accent-color: #8ab4f8;
+  cursor: pointer;
+}
+
+.gm-range b {
+  width: 42px;
+  text-align: right;
+  color: #e3e3e3;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-wall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.gm-thumb {
+  width: 176px;
+  height: 96px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #333537;
+  display: block;
+}
+
+.gm-thumb.gm-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #131314;
+  color: #80868b;
+  font-size: 12px;
+}
+
+/* Video entries in the grid are posters, never <video> elements: a 4K clip
+   would otherwise spin up a decoder just to paint a 148px thumbnail. */
+.gm-thumb.gm-video-empty,
+.gm-history-thumb.gm-history-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #202832, #17181b);
+  color: #9aa0a6;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.gm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gm-btn {
+  border: 1px solid #3c4043;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: #26282a;
+  color: #e3e3e3;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.gm-btn:hover {
+  background: #303134;
+  border-color: #4a4d51;
+}
+
+.gm-btn.gm-primary {
+  border-color: transparent;
+  background: linear-gradient(128deg, #4285f4, #9b72cb 55%, #d96570);
+  color: #ffffff;
+}
+
+.gm-btn.gm-danger {
+  color: #f28b82;
+  border-color: rgba(242, 139, 130, 0.28);
+  background: rgba(242, 139, 130, 0.08);
+}
+
+.gm-note {
+  margin: 10px 0 0;
+  color: #80868b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.gm-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gm-status {
+  color: #81c995;
+  font-size: 12px;
+}
+
+/* ---------- wallpaper surface ---------- */
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='frame'] {
+  background-color: #131314 !important;
+  background-image:
+    linear-gradient(rgba(19, 19, 20, var(--gemini-wallpaper-veil, 0.78)), rgba(19, 19, 20, var(--gemini-wallpaper-veil, 0.78))),
+    var(--gemini-wallpaper-image) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='sidebarCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='centerCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='rightbarCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [data-phase] header[class*='header'] {
+  background: rgba(19, 19, 20, calc(var(--gemini-wallpaper-veil, 0.78) + 0.08)) !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [data-phase='hero']::before {
+  opacity: 0.5;
+}
+
+/* ---------- motion tiers ---------- */
+html[data-gemini-motion='soft'] body[data-ds-dark-theme] :is([class*='brandMark'], [data-phase='hero'] [class*='fishHitbox'])::before,
+html[data-gemini-motion='soft'] body[data-ds-dark-theme] [data-phase='hero'] [class*='titleGroup'] > span:first-child,
+html[data-gemini-motion='soft'] body[data-ds-dark-theme] [data-phase='hero']::before {
+  animation: none !important;
+}
+
+html[data-gemini-motion='off'] body[data-ds-dark-theme] :is([class*='brandMark'], [data-phase='hero'] [class*='fishHitbox'])::before,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-phase='hero'] [class*='titleGroup'] > span:first-child,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-phase='hero']::before,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [class*='summary'][data-streaming],
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::after,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-composer-card],
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind],
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [role='menu'] {
+  animation: none !important;
+  transition: none !important;
+}
+
+
+/* The sidebar and conversation roots paint their own opaque fills; when a
+   wallpaper is active they turn fully transparent so the side columns show
+   the same veil as the transcript, while cards, menus and the composer stay
+   opaque for reading. */
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='sidebarCol'] > [class*='root'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='mainPanel'],
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [data-phase],
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [class*='scrollBody'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini][data-dsh-gemini-wallpaper] [data-phase] [class*='scrollBody'] {
+  background: transparent !important;
+}
+
+/* ---------- MP4 dynamic wallpaper ---------- */
+.gm-wallpaper-video-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #131314;
+}
+
+.gm-wallpaper-video-layer video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gm-wallpaper-video-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(19, 19, 20, var(--gemini-wallpaper-veil, 0.78));
+}
+
+html[data-dsh-gemini-wallpaper-video] #root {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='frame'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='sidebarCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='sidebarCol'] > [class*='root'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='centerCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='rightbarCol'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [data-phase] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [class*='mainPanel'],
+html[data-dsh-gemini-wallpaper-video] [class*='scrollBody'],
+html[data-dsh-gemini-wallpaper-video] [data-conversation-region='chat'] {
+  background: transparent !important;
+}
+
+html[data-dsh-gemini-wallpaper-video] [data-phase] header[class*='header'] {
+  background: rgba(19, 19, 20, calc(var(--gemini-wallpaper-veil, 0.78) + 0.08)) !important;
+}
+
+/* A video wallpaper already provides motion; a blurred drifting gradient on
+   top would only add another full-hero composited layer. */
+html[data-dsh-gemini-wallpaper-video] [data-phase='hero']::before {
+  display: none;
+}
+
+/* The sidebar paints a second opaque fill on its own root; cover every root
+   inside the column for both image and video wallpapers. */
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='root'] {
+  background: transparent !important;
+}
+
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='scrollRegion'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='scrollArea'] {
+  background: transparent !important;
+}
+
+/* Sidebar group cards and rows are tonal; let the wallpaper read through but
+   keep their own contrast for selected rows. */
+/* Both side columns read as the same sheet of glass as the transcript. Any
+   root/scroll fill left over from either wallpaper path stacks a second veil
+   and makes a column noticeably darker than the chat, so strip those too. */
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='root'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='root'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='scrollRegion'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='scrollArea'] {
+  background: transparent !important;
+}
+
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='groupSection'] {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* The composer seat fades the transcript out with an opaque bg-base gradient;
+   under a wallpaper it becomes a much lighter veil so the media reaches the
+   footer too. The composer card itself stays opaque. */
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [data-composer-seat] {
+  background: linear-gradient(
+    180deg,
+    transparent 0px,
+    rgba(19, 19, 20, calc(var(--gemini-wallpaper-veil, 0.78) * 0.55)) 36px
+  ) !important;
+}
+
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='composerStack'] {
+  background: transparent !important;
+}
+
+/* ---------- wallpaper history ---------- */
+.gm-empty-hint {
+  margin: 4px 0 0;
+  color: #80868b;
+  font-size: 12px;
+}
+
+.gm-history {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gm-history-item {
+  overflow: hidden;
+  border: 1px solid #2a2b2e;
+  border-radius: 12px;
+  background: #131314;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gm-history-item:hover {
+  border-color: #3c4043;
+}
+
+.gm-history-item.gm-history-active {
+  border-color: #8ab4f8;
+  box-shadow: 0 0 0 1px rgba(138, 180, 248, 0.35);
+}
+
+.gm-history-pick {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gm-history-thumb {
+  display: block;
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  background: #101113;
+}
+
+.gm-history-meta {
+  padding: 7px 10px 5px;
+  min-width: 0;
+}
+
+.gm-history-meta b {
+  display: block;
+  overflow: hidden;
+  color: #e3e3e3;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gm-history-meta span {
+  display: block;
+  margin-top: 1px;
+  color: #80868b;
+  font-size: 11px;
+}
+
+.gm-history-delete {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #26282b;
+  padding: 6px 0;
+  background: transparent;
+  color: #f28b82;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gm-history-delete:hover {
+  background: rgba(242, 139, 130, 0.08);
+}
+
+.gm-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

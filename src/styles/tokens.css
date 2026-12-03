@@ -1,0 +1,273 @@
+/* Gemini Aurora — dark token layer.
+ *
+ * Every rule is scoped to the Gemini marker AND the dark palette, so the light
+ * theme and a disabled bundle keep the native DSH look. The theme service
+ * writes alias tokens inline on <body>; `!important` is what lets a stylesheet
+ * layer win without touching the service.
+ */
+
+html[data-dsh-gemini] body[data-ds-dark-theme] {
+  /* ---- base palette: neutral-bluish (surfaces + labels) ------------------ */
+  --dsw-static-neutral-bluish-1000: #0b0b0d !important;
+  --dsw-static-neutral-bluish-950: #131314 !important;
+  --dsw-static-neutral-bluish-900: #1b1c1e !important;
+  --dsw-static-neutral-bluish-875: #1e1f20 !important;
+  --dsw-static-neutral-bluish-850: #282a2c !important;
+  --dsw-static-neutral-bluish-800: #303134 !important;
+  --dsw-static-neutral-bluish-750: #3c4043 !important;
+  --dsw-static-neutral-bluish-700: #5f6368 !important;
+  --dsw-static-neutral-bluish-600: #80868b !important;
+  --dsw-static-neutral-bluish-500: #9aa0a6 !important;
+  --dsw-static-neutral-bluish-400: #bdc1c6 !important;
+  --dsw-static-neutral-bluish-310: #c4c7c5 !important;
+  --dsw-static-neutral-bluish-300: #c4c7c5 !important;
+  --dsw-static-neutral-bluish-200: #d5d8dc !important;
+  --dsw-static-neutral-bluish-150: #dadce0 !important;
+  --dsw-static-neutral-bluish-100: #e3e3e3 !important;
+  --dsw-static-neutral-bluish-90: #e8eaed !important;
+  --dsw-static-neutral-bluish-75: #eceff3 !important;
+  --dsw-static-neutral-bluish-55: #f1f3f4 !important;
+  --dsw-static-neutral-bluish-50: #e3e3e3 !important;
+  --dsw-static-neutral-bluish-60: #f1f3f4 !important;
+
+  /* neutral (menus, scrollbars, hovercards) */
+  --dsw-static-neutral-900: #0f0f10 !important;
+  --dsw-static-neutral-850: #1b1c1e !important;
+  --dsw-static-neutral-800: #282a2c !important;
+  --dsw-static-neutral-700: #3c4043 !important;
+  --dsw-static-neutral-600: #4a4d51 !important;
+  --dsw-static-neutral-550: #5f6368 !important;
+  --dsw-static-neutral-500: #80868b !important;
+  --dsw-static-neutral-400: #9aa0a6 !important;
+  --dsw-static-neutral-300: #c4c7c5 !important;
+  --dsw-static-neutral-200: #dadce0 !important;
+  --dsw-static-neutral-100: #e3e3e3 !important;
+
+  /* Google accents replace the DeepSeek blue family */
+  --dsw-static-deepseek-100: #d3e3fd !important;
+  --dsw-static-deepseek-200: #c2d7fb !important;
+  --dsw-static-deepseek-300: #a8c7fa !important;
+  --dsw-static-deepseek-400: #8ab4f8 !important;
+  --dsw-static-deepseek-450: #a8c7fa !important;
+  --dsw-static-deepseek-500: #4285f4 !important;
+  --dsw-static-deepseek-600: #669df6 !important;
+  --dsw-static-deepseek-700-delete: #2f5fa8 !important;
+  --dsw-static-deepseek-800: #2b3a4f !important;
+  --dsw-static-deepseek-900: #1f2a3a !important;
+  --dsw-static-blue-500: #4285f4 !important;
+  --dsw-static-blue-450: #60a5fa !important;
+  --dsw-static-blue-400: #8ab4f8 !important;
+  --dsw-static-blue-300: #a8c7fa !important;
+  --dsw-static-blue-950: #101826 !important;
+  --dsw-static-violet-400: #c58af9 !important;
+  --dsw-static-violet-600: #9b72cb !important;
+  --dsw-static-green-400: #81c995 !important;
+  --dsw-static-green-500: #34a853 !important;
+  --dsw-static-green-900: #1e3324 !important;
+  --dsw-static-red-400: #f28b82 !important;
+  --dsw-static-red-500: #ea4335 !important;
+  --dsw-static-red-600: #d93025 !important;
+  --dsw-static-red-900: #3c1d1a !important;
+  --dsw-static-amber-400: #fdd663 !important;
+  --dsw-static-amber-500: #fbbc04 !important;
+  --dsw-static-amber-600: #e8a51b !important;
+  --dsw-static-amber-900: #3a3117 !important;
+
+  /* ---- surfaces --------------------------------------------------------- */
+  --dsw-alias-bg-base: #131314 !important;
+  --dsw-alias-bg-layer-1: #1e1f20 !important;
+  --dsw-alias-bg-layer-2: #282a2c !important;
+  --dsw-alias-bg-layer-3: #303134 !important;
+  --dsw-alias-bg-overlay: #282a2c !important;
+  --dsw-alias-bg-document-preview: #131314 !important;
+  --dsw-alias-bg-document-selection: rgba(66, 133, 244, 0.4) !important;
+  --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.5) !important;
+  --dsw-alias-bg-mask-2: rgba(0, 0, 0, 0.24) !important;
+  --dsw-alias-bg-mask-3: rgba(0, 0, 0, 0.48) !important;
+  --dsw-alias-bg-mask-photo: rgba(0, 0, 0, 0.88) !important;
+  --dsw-alias-bg-mask-drop: rgba(30, 31, 32, 0.72) !important;
+  --dsw-alias-bg-module-platform: #282a2c !important;
+  --dsw-alias-bg-multi-select: #282a2c !important;
+  --dsw-alias-bg-skeleton: rgba(227, 227, 227, 0.07) !important;
+
+  /* ---- borders ---------------------------------------------------------- */
+  --dsw-alias-border-l1: #2a2b2e !important;
+  --dsw-alias-border-l2: #333537 !important;
+  --dsw-alias-border-l2-darkmode-thin: #2a2b2e !important;
+  --dsw-alias-border-l3: #3c4043 !important;
+  --dsw-alias-border-l4: #4a4d51 !important;
+  --dsw-alias-border-inverted: rgba(255, 255, 255, 0.06) !important;
+  --dsw-alias-border-inverted2: rgba(255, 255, 255, 0.08) !important;
+  --dsw-alias-border-selected: #8ab4f8 !important;
+
+  /* ---- text & brand ----------------------------------------------------- */
+  --dsw-alias-label-primary: #e3e3e3 !important;
+  --dsw-alias-label-primary-dimmed: #e3e3e3 !important;
+  --dsw-alias-label-primary-inverted: #131314 !important;
+  --dsw-alias-label-primary-foreground: #131314 !important;
+  --dsw-alias-label-primary-bluish: #e3e3e3 !important;
+  --dsw-alias-label-secondary: #c4c7c5 !important;
+  --dsw-alias-label-tertiary: #9aa0a6 !important;
+  --dsw-alias-label-caption: #8f9399 !important;
+  --dsw-alias-label-dimmed: #5f6368 !important;
+  --dsw-alias-label-on-color: #ffffff !important;
+  --dsw-alias-label-document-preview: #c4c7c5 !important;
+  --dsw-alias-label-shimmer: rgba(255, 255, 255, 0.45) !important;
+  --dsw-alias-label-deep-diving: #a8c7fa !important;
+  --dsw-alias-label-deep-diving-shimmer: #60cdff !important;
+  --dsw-alias-brand-primary: #e3e3e3 !important;
+  --dsw-alias-brand-primary-invert: #e3e3e3 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #a8c7fa !important;
+  --dsw-alias-brand-text: #e3e3e3 !important;
+  --dsw-alias-link: #8ab4f8 !important;
+
+  /* ---- buttons & interaction ------------------------------------------- */
+  --dsw-alias-button-primary-fill: #e3e3e3 !important;
+  --dsw-alias-button-primary-hover: #f5f5f5 !important;
+  --dsw-alias-button-primary-dimmed: #3c4043 !important;
+  --dsw-alias-button-contrast-fill: #e3e3e3 !important;
+  --dsw-alias-button-elevated-fill: #282a2c !important;
+  --dsw-alias-button-floating-fill: #282a2c !important;
+  --dsw-alias-button-floating-hover: #303134 !important;
+  --dsw-alias-button-ghost-active-border: #5f6368 !important;
+  --dsw-alias-button-ghost-active-fill: #282a2c !important;
+  --dsw-alias-button-ghost-active-hover: #303134 !important;
+  --dsw-alias-button-info-fill: #4285f4 !important;
+  --dsw-alias-button-info-hover: #5b93f6 !important;
+  --dsw-alias-button-tool-bar-fill: rgba(60, 64, 67, 0.72) !important;
+  --dsw-alias-button-tool-bar-fill-invisible: rgba(30, 31, 32, 0.4) !important;
+  --dsw-alias-button-tool-bar-hover: rgba(72, 76, 80, 0.82) !important;
+  --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.06) !important;
+  --dsw-alias-interactive-bg-active: rgba(255, 255, 255, 0.1) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(138, 180, 248, 0.16) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(242, 139, 130, 0.14) !important;
+  --dsw-alias-interactive-bg-hover-solid: #303134 !important;
+
+  /* ---- cards, menus, tooltips, toasts ----------------------------------- */
+  --dsw-alias-card-fill: #1e1f20 !important;
+  --dsw-alias-card-fill-hover: #282a2c !important;
+  --dsw-alias-card-tile-fill: rgba(255, 255, 255, 0.05) !important;
+  --dsw-menu-surface-fill: rgba(38, 40, 42, 0.78) !important;
+  --dsw-specific-menu: var(--dsw-menu-surface-fill) !important;
+  --dsw-alias-menu-group-header-fill: rgba(38, 40, 42, 0.94) !important;
+  --dsw-alias-menu-icon: #c4c7c5 !important;
+  --dsw-alias-hovercard-bg: #303134 !important;
+  --dsw-alias-hovercard-label-primary: #e3e3e3 !important;
+  --dsw-alias-hovercard-label-secondary: #c4c7c5 !important;
+  --dsw-alias-hovercard-label-tertiary: #9aa0a6 !important;
+  --dsw-alias-hovercard-state-done: #c58af9 !important;
+  --dsw-alias-hovercard-state-error: #f28b82 !important;
+  --dsw-alias-tooltip-bg: #303134 !important;
+  --dsw-alias-tooltip-key-bg: #46484b !important;
+  --dsw-alias-tooltip-label: #e3e3e3 !important;
+  --dsw-alias-toast-bg: #303134 !important;
+  --dsw-alias-toast-label: #e3e3e3 !important;
+  --dsw-alias-toast-action: #8ab4f8 !important;
+
+  /* ---- states ----------------------------------------------------------- */
+  --dsw-alias-state-success-primary: #81c995 !important;
+  --dsw-alias-state-success-secondary: #a8dab5 !important;
+  --dsw-alias-state-success-tertiary: #1e3324 !important;
+  --dsw-alias-state-warn-primary: #fdd663 !important;
+  --dsw-alias-state-warn-secondary: #fde293 !important;
+  --dsw-alias-state-warn-tertiary: #3a3117 !important;
+  --dsw-alias-state-warn-label: #fdd663 !important;
+  --dsw-alias-state-error-primary: #f28b82 !important;
+  --dsw-alias-state-error-secondary: #f6aea9 !important;
+  --dsw-alias-state-idle-primary: #80868b !important;
+  --dsw-alias-state-done-primary: #c58af9 !important;
+  --dsw-alias-state-business-primary: #8ab4f8 !important;
+  --dsw-alias-state-business-tertiary: #2b3a4f !important;
+
+  /* ---- code, markdown, diff, charts, JSON ------------------------------- */
+  --dsw-alias-markdown-code-block: #1b1c1e !important;
+  --dsw-alias-markdown-code-block-banner: #202124 !important;
+  --dsw-alias-markdown-code-segment-selected: #282a2c !important;
+  --dsw-alias-markdown-code-segment-unselected: #1b1c1e !important;
+  --dsw-alias-markdown-inline-code: #26272a !important;
+  --dsw-alias-markdown-citation: #282a2c !important;
+  --dsw-alias-markdown-placeholder: #282a2c !important;
+  --dsw-alias-markdown-tag: #282a2c !important;
+  --dsw-alias-turn-trigger-bg: #1e1f20 !important;
+  --dsw-alias-turn-trigger-bg-hover: #282a2c !important;
+  --dsw-alias-code-diff-added: rgba(52, 168, 83, 0.16) !important;
+  --dsw-alias-code-diff-deleted: rgba(234, 67, 53, 0.16) !important;
+  --dsw-alias-file-diff-added-bg: #152319 !important;
+  --dsw-alias-file-diff-added-gutter: #101b13 !important;
+  --dsw-alias-file-diff-added-marker: #81c995 !important;
+  --dsw-alias-file-diff-deleted-bg: #2a1715 !important;
+  --dsw-alias-file-diff-deleted-gutter: #1f1110 !important;
+  --dsw-alias-file-diff-deleted-marker: #f28b82 !important;
+  --dsw-alias-chart-messages: #8ab4f8 !important;
+  --dsw-alias-chart-system: #9aa0a6 !important;
+  --dsw-alias-chart-tools: #c58af9 !important;
+  --dsw-alias-json-tree-hover: rgba(255, 255, 255, 0.06) !important;
+  --dsw-alias-json-tree-icon: #9aa0a6 !important;
+  --dsw-alias-json-tree-keyword: #8ab4f8 !important;
+  --dsw-alias-json-tree-number: #fdd663 !important;
+  --dsw-alias-json-tree-property: #c58af9 !important;
+  --dsw-alias-json-tree-punctuation: #e3e3e3 !important;
+  --dsw-alias-json-tree-string: #f28b82 !important;
+
+  /* ---- scrollbars, illustration, sidebar, bubbles ----------------------- */
+  --dsw-alias-scrollbar-bg-l1: #3c4043 !important;
+  --dsw-alias-scrollbar-bg-l2: #4a4d51 !important;
+  --dsw-alias-scrollbar-hover-l1: #5f6368 !important;
+  --dsw-alias-scrollbar-hover-l2: #6b6f74 !important;
+  --dsw-alias-illustration-background: #1e1f20 !important;
+  --dsw-alias-illustration-backing: #282a2c !important;
+  --dsw-alias-illustration-detail: #5f6368 !important;
+  --dsw-alias-illustration-surface: #303134 !important;
+  --dsw-alias-illustration-inset: #282a2c !important;
+  --dsw-alias-illustration-shadow: #282a2c !important;
+  --dsw-specific-sidebar-fill: #1e1f20 !important;
+  --dsw-specific-sidebar-nav-item-active: #303641 !important;
+  --dsw-specific-sidebar-nav-item-active-accent: #3d4a60 !important;
+  --dsw-specific-input-major: #1e1f20 !important;
+  --dsw-specific-login-input: #1b1c1e !important;
+  --dsw-specific-selector: #303134 !important;
+  --dsw-specific-bubble: #2c333b !important;
+  --dsw-specific-bubble-highlight: #3a4350 !important;
+  --dsw-specific-file-upload-track: rgba(255, 255, 255, 0.08) !important;
+  --dsw-specific-guide-hero: #303134 !important;
+  --dsw-specific-sidebar-right-flash: #8ab4f8 !important;
+  --dsw-specific-tip: #303134 !important;
+  --dsw-specific-switch-thumb: #c4c7c5 !important;
+
+  /* ---- shape, type, motion --------------------------------------------- */
+  --dsw-radius-xs: 6px;
+  --dsw-radius-sm: 10px;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+  --dsw-radius-xl: 20px;
+  --dsw-radius-panel: 28px;
+  --dsw-font-family: var(--dsh-font-family-text, 'Google Sans Text', 'Google Sans', 'Roboto'), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --dsw-font-family-brand: var(--dsh-font-family-text, 'Google Sans', 'Roboto'), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --ds-font-family-code: var(--dsh-font-family-code, 'Roboto Mono', 'JetBrains Mono', 'SF Mono', Menlo), monospace;
+  --dsw-focus-ring-color: #8ab4f8;
+  --ds-ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+  --ds-transition-duration: 0.18s;
+  --ds-transition-duration-fast: 0.12s;
+  --ds-transition-duration-slow: 0.26s;
+
+  /* ---- Gemini Aurora private tokens ------------------------------------ */
+  --gemini-blue: #4285f4;
+  --gemini-violet: #9b72cb;
+  --gemini-pink: #d96570;
+  --gemini-cyan: #60cdff;
+  --gemini-grad: linear-gradient(128deg, #4285f4 0%, #9b72cb 52%, #d96570 100%);
+  --gemini-grad-soft: linear-gradient(128deg, rgba(66, 133, 244, 0.2), rgba(155, 114, 203, 0.18) 52%, rgba(217, 101, 112, 0.16));
+  --gemini-grad-text: linear-gradient(92deg, #8ab4f8 0%, #c58af9 48%, #f28b82 100%);
+  --gemini-aurora: radial-gradient(58% 70% at 28% 0%, rgba(66, 133, 244, 0.34), transparent 70%),
+    radial-gradient(48% 60% at 62% 4%, rgba(155, 114, 203, 0.28), transparent 72%),
+    radial-gradient(44% 58% at 84% 0%, rgba(217, 101, 112, 0.22), transparent 70%);
+  --gemini-ring: conic-gradient(from 220deg, #4285f4, #9b72cb, #d96570, #f2a68b, #4285f4);
+  --gemini-aurora-soft: radial-gradient(56% 80% at 26% 0%, rgba(66, 133, 244, 0.3), transparent 70%),
+    radial-gradient(46% 70% at 62% 2%, rgba(155, 114, 203, 0.24), transparent 72%),
+    radial-gradient(42% 64% at 84% 0%, rgba(217, 101, 112, 0.18), transparent 70%);
+  --gemini-surface: #1e1f20;
+  --gemini-surface-2: #282a2c;
+  --gemini-hairline: #333537;
+  --gemini-text-soft: rgba(227, 227, 227, 0.72);
+  --gemini-sparkle-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDEuMmMxLjIgNS45IDMuOSA4LjYgOS44IDEwLjgtNS45IDIuMi04LjYgNC45LTkuOCAxMC44LTEuMi01LjktMy45LTguNi05LjgtMTAuOCA1LjktMi4yIDguNi00LjkgOS44LTEwLjhaIiBmaWxsPSIjMDAwIi8+PC9zdmc+");
+}

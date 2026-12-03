@@ -1,0 +1,375 @@
+/* Gemini Aurora — shell chrome: sidebar, header/tabs, controls, menus.
+ *
+ * Host class names are CSS Modules with a readable local name and a build hash
+ * (`_brandIdentity_1sgyj`, `hHd-Xa_brandIdentity`). Substring matching on the
+ * local name survives hash changes; a selector that stops matching simply
+ * leaves that control native instead of breaking the page.
+ */
+
+/* ---------------- shell columns ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sidebarCol'] {
+  background: #1e1f20;
+  border-right: 1px solid #2a2b2e;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='centerCol'] {
+  background: #131314;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='rightbarCol'] {
+  background: #1e1f20;
+  border-left: 1px solid #2a2b2e;
+}
+
+/* ---------------- sidebar ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='logoRow'] {
+  padding: 16px 14px 8px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='brandIdentity'] {
+  gap: 10px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='brandName'] {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #e3e3e3;
+}
+
+/* Replace the native mark with the gradient sparkle through a masked pseudo
+   element. The host SVG stays in the tree (and keeps its accessible name);
+   nothing registers into the single-occupant brand slot, so a second skin
+   cannot make this plugin's apply() fail. The identity/rail fallbacks cover
+   builds whose mark wrapper uses another local class name. */
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([class*='brandMark'], [class*='railMark'], [class*='brandIdentity'] > :first-child:has(svg)) {
+  position: relative;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([class*='brandMark'], [class*='railMark'], [class*='brandIdentity'] > :first-child:has(svg)) svg {
+  display: none !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([class*='brandMark'], [class*='railMark']) > [data-slot] {
+  display: none !important;
+}
+
+/* Belt and braces for builds whose path fills from currentColor. */
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([class*='brandMark'], [class*='railMark']) {
+  color: transparent !important;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is([class*='brandMark'], [class*='railMark'], [class*='brandIdentity'] > :first-child:has(svg))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gemini-grad);
+  -webkit-mask: var(--gemini-sparkle-mask) center / contain no-repeat;
+  mask: var(--gemini-sparkle-mask) center / contain no-repeat;
+  transform-origin: 50% 50%;
+  animation: gemini-breathe 2.8s ease-in-out infinite;
+}
+
+/* New chat: a Gemini capsule instead of the flat row. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='newSessionRow'] {
+  padding: 2px 12px 10px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] button[class*='newSession'] {
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #333537;
+  background: #26282a;
+  color: #e3e3e3;
+  padding-inline: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  justify-content: flex-start;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ds-ease-in-out);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] button[class*='newSession']:hover {
+  background: #303134;
+  border-color: #4a4d51;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] button[class*='newSession']:active {
+  transform: scale(0.985);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='newSessionContent'] {
+  gap: 10px;
+}
+
+/* Session/workspace rows: soft pills, blue-tinted selection. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='projectRow'] {
+  border-radius: 999px;
+  min-height: 34px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='projectRow'] {
+  border-radius: 10px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'][class*='selected'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'][aria-current='true'] {
+  background: linear-gradient(90deg, rgba(66, 133, 244, 0.26), rgba(66, 133, 244, 0.12)) !important;
+  box-shadow: inset 2px 0 0 0 #8ab4f8;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'][class*='selected'] [class*='title'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'][aria-current='true'] [class*='title'] {
+  color: #e8f0fe;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'] [class*='time'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sessionRow'] [class*='meta'] {
+  color: #9aa0a6;
+}
+
+/* Panel entries (Files, Terminal, ...) and the sidebar footer. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='panelRow'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='panelEntry'] {
+  border-radius: 999px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='footArea'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='settingsArea'] {
+  border-top: 1px solid #2a2b2e;
+}
+
+/* ---------------- conversation header ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase] header[class*='header'] {
+  background: #131314;
+  border-bottom: 1px solid #2a2b2e;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='titleRow'] {
+  min-height: 30px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='crumbCurrent'] {
+  font-size: var(--dsh-content-font-size, 14px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #e3e3e3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='crumb'] {
+  color: #9aa0a6;
+}
+
+/* View tabs: one M3 segmented cluster; the active pill wears the gradient
+   outline instead of a solid brand fill. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='viewTabs'] {
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 999px;
+  background: #1b1c1e;
+  border: 0;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='viewTabs'] [class*='tab'] {
+  height: 24px;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #c4c7c5;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='viewTabs'] [class*='tab']:hover {
+  color: #e3e3e3;
+  background: #282a2c;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='viewTabs'] [class*='tabActive'] {
+  color: #e8f0fe;
+  border-color: transparent;
+  background-image: linear-gradient(#282a2c, #282a2c), var(--gemini-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 14px rgba(99, 132, 244, 0.16);
+}
+
+/* Header icon controls and the model chip. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='headerUtilities'] button,
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='headerMenuButton'] {
+  border-radius: 999px;
+}
+
+/* ---------------- generic controls ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] button,
+html[data-dsh-gemini] body[data-ds-dark-theme] input,
+html[data-dsh-gemini] body[data-ds-dark-theme] textarea,
+html[data-dsh-gemini] body[data-ds-dark-theme] select {
+  font-family: inherit;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='iconButton'] {
+  border-radius: 999px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] input,
+html[data-dsh-gemini] body[data-ds-dark-theme] textarea {
+  caret-color: #8ab4f8;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] ::selection {
+  background: rgba(138, 180, 248, 0.28);
+  color: #ffffff;
+}
+
+/* ---------------- menus, popovers, dialogs ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='menu'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='listbox'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='dialog'] {
+  border-radius: 20px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='menu'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='listbox'] {
+  border: 1px solid #333537;
+  background-color: rgba(38, 40, 42, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  padding: 6px;
+  animation: gemini-menu-in 0.16s var(--ds-ease-in-out);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='menuitem'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='option'] {
+  border-radius: 10px;
+}
+
+/* Backdrop blur over a playing video re-renders the backdrop every frame.
+   Under a video wallpaper the menu becomes a solid surface instead. */
+html[data-dsh-gemini-wallpaper-video] body[data-ds-dark-theme] :is([role='menu'], [role='listbox']) {
+  background-color: #26282a;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [role='dialog'] {
+  border: 1px solid #333537;
+  background: #1e1f20;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------- settings & right sidebar ---------------- */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='card'] {
+  border-radius: 18px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sectionTitle'],
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='sectionHeader'] {
+  letter-spacing: -0.01em;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='tabStrip'] {
+  background: #131314;
+  border-bottom: 1px solid #2a2b2e;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='terminal'] {
+  --dsw-alias-bg-base: #131314;
+}
+
+/* Keep the native focus ring visible and Google blue. */
+html[data-dsh-gemini] body[data-ds-dark-theme] :focus-visible {
+  outline-color: #8ab4f8;
+}
+
+
+/* Width handles: a visible Gemini grip at rest, a gradient bar while dragging. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle]::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 54px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: rgba(196, 199, 197, 0.22);
+  transition: height 0.18s var(--ds-ease-in-out), background 0.18s ease, box-shadow 0.18s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle][data-side='left']::before {
+  right: 4px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle][data-side='right']::before {
+  left: 4px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle]:hover::before,
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle][data-dragging]::before {
+  height: 104px;
+  background: linear-gradient(180deg, #4285f4, #9b72cb 52%, #d96570);
+  box-shadow: 0 0 14px rgba(120, 130, 250, 0.45);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle] {
+  width: min(14px, calc((100% - var(--dsh-chat-content-width)) / 2 - 24px - 24px));
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle][data-side='left']::after {
+  right: 6px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-width-handle][data-side='right']::after {
+  left: 6px;
+}
+
+/* Workspaces as separate cards: one tonal panel per project, a firmer title,
+   and a blue-tinted panel for the project holding the selected Session. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection'] {
+  margin: 6px 8px 10px;
+  padding: 4px;
+  border: 1px solid #26282b;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.022);
+  box-sizing: border-box;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection'] + [class*='groupSection'] {
+  margin-top: 10px;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection'] [class*='projectRow'] {
+  min-height: 32px;
+  font-weight: 500;
+  color: #eceff3;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection'] [class*='projectRow'] svg {
+  color: #9aa0a6;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection'] [class*='sessionRow'] {
+  min-height: 32px;
+  color: #c4c7c5;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection']:has([class*='sessionRow'][class*='selected']) {
+  border-color: rgba(138, 180, 248, 0.22);
+  background: rgba(66, 133, 244, 0.06);
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] [class*='groupSection']:has([class*='sessionRow'][class*='selected']) [class*='projectRow'] svg {
+  color: #8ab4f8;
+}
