@@ -392,6 +392,33 @@ html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*=
   background: transparent !important;
 }
 
+/* Dock panels (right-sidebar tabs, workspace files) and the commit page paint
+   their own bg-base surfaces. Strip those too, or the wallpaper stops at the
+   column edge and the commit tab reads as an opaque sheet. Cards, inputs and
+   diff code keep their own fills. */
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='emptyTabHost'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='tabStrip'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='tabLayout'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='panelBody'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='paneBody'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='pane'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='LKG_page'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='LKG_body'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='LKG_content'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='FilesBody'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='rightbarCol'] [class*='FileTree'] {
+  background: transparent !important;
+}
+
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='dshgc-root'] {
+  background: transparent !important;
+}
+
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='dshgc-previewcol'],
+html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='dshgc-section-head'] {
+  background: transparent !important;
+}
+
 html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*='sidebarCol'] [class*='groupSection'] {
   background: rgba(255, 255, 255, 0.04);
 }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-gemini-skin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Dark-only Gemini Neural Expressive-inspired skin for the DeepSeek Harness Web GUI.",
   "exports": {
