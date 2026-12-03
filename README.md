@@ -20,7 +20,7 @@
 
 ## 兼容性
 
-- 面向 **DeepSeek Harness Web GUI**，测试于 DSH `0.2.2-rc.5`。
+- 面向 **DeepSeek Harness Web GUI**，要求 DSH `>=0.2.2-rc.5 <0.3.0`（测试于 `0.2.2-rc.5`）。
 - 只支持深色模式；浅色模式保持原生界面。
 - 客户端 bundle + 一个同源 loopback 壁纸服务；无遥测，不请求第三方接口。
 - 不注册单占用 slot，不会和别的皮肤抢品牌位；安装/停用不需要改 DSH 源码。
@@ -39,7 +39,7 @@ git clone https://github.com/gzg66/dsh-gemini-skin.git
 
 ### 插件市场
 
-> **为什么现在在 DSH 插件市场搜不到？** DSH 市场读取的是 npm 包和索引源（`dshopen.org`、官方 catalog），GitHub 仓库本身不会被自动收录。本包目前还没有发布到 npm，所以市场搜索里没有它。发布并提交索引后会更新这一节。
+> **为什么现在在 DSH 插件市场搜不到？** DSH 市场读取 npm 包和索引源（`dshopen.org`、官方 catalog），GitHub 仓库本身不会被自动收录。本包没有 npm 发布，已按 Open Plugin Market 的固定 Git 提交方式准备收录；审核通过前市场搜索里仍然没有它。
 
 ## 使用
 

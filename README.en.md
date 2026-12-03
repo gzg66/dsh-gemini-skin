@@ -20,7 +20,7 @@ A dark-only Gemini Neural Expressive-inspired skin plugin for the DeepSeek Harne
 
 ## Compatibility
 
-- Targets the **DeepSeek Harness Web GUI**, tested with DSH `0.2.2-rc.5`.
+- Targets the **DeepSeek Harness Web GUI**; requires DSH `>=0.2.2-rc.5 <0.3.0` (tested with `0.2.2-rc.5`).
 - Dark mode only; light mode shows the untouched native UI.
 - Client bundle plus one same-origin loopback wallpaper service; no telemetry, no third-party requests.
 - Registers no single-occupant slot and does not patch DSH source; enable/disable to switch skins.
@@ -39,7 +39,7 @@ A newly inserted plugin row may need a DSH restart; after that a page reload loa
 
 ### Plugin Market
 
-> **Why is it not in the DSH plugin market yet?** The market reads npm packages and index sources (`dshopen.org`, the official catalog); a GitHub repository alone is not indexed. This package is not on npm yet, so it does not appear in market search. This section will be updated after publishing and submitting it to an index.
+> **Why is it not in the DSH plugin market yet?** The market reads npm packages and index sources (`dshopen.org`, the official catalog); a GitHub repository alone is not indexed. This package has no npm release and is prepared for a pinned Git commit submission to Open Plugin Market; it stays out of market search until that review passes.
 
 ## Usage
 

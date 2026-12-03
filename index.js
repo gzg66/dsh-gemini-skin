@@ -16,11 +16,11 @@
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { homedir } from 'node:os'
-import { dirname, extname, join } from 'node:path'
+import { dirname, extname, join, resolve, sep } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
-export const inject = ['webServer']
+export const inject = ['webServer', 'connection']
 
 const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url))
 const WALLPAPER_DIR = join(PACKAGE_ROOT, 'wallpapers')
@@ -45,6 +45,14 @@ const MIME = {
 
 function ensureWallpaperDir() {
   mkdirSync(WALLPAPER_DIR, { recursive: true })
+}
+
+/** Resolve a stored file name inside the wallpaper folder; null when it escapes. */
+function wallpaperPath(name) {
+  if (typeof name !== 'string' || name === '') return null
+  const full = resolve(WALLPAPER_DIR, name)
+  if (full !== WALLPAPER_DIR && !full.startsWith(WALLPAPER_DIR + sep)) return null
+  return full
 }
 
 function readIndex() {
@@ -314,9 +322,12 @@ function storeWallpaper(req, res, url) {
   output.on('error', () => { fail(500) })
   const finishUpload = async () => {
     if (aborted) return
-    const existing = readIndex().find((item) => item.name === name &&
-      (item.bytes === size || item.originalBytes === size) &&
-      existsSync(join(WALLPAPER_DIR, String(item.file ?? ''))))
+    const existing = readIndex().find((item) => {
+      if (item.name !== name) return false
+      if (item.bytes !== size && item.originalBytes !== size) return false
+      const file = wallpaperPath(item.file)
+      return file !== null && existsSync(file)
+    })
     if (existing !== undefined) {
       rmSync(temporary, { force: true })
       sendJson(res, 200, publicEntry(existing))
@@ -359,12 +370,13 @@ function deleteWallpaper(res, id) {
     return
   }
   const files = new Set([
-    String(entry.file ?? `${entry.id}${pickExtension(entry.name, entry.kind)}`),
+    typeof entry.file === 'string' ? entry.file : `${entry.id}${pickExtension(entry.name, entry.kind)}`,
     typeof entry.originalFile === 'string' ? entry.originalFile : null,
     typeof entry.poster === 'string' ? entry.poster : null,
   ])
   for (const name of files) {
-    if (name !== null && name !== '') rmSync(join(WALLPAPER_DIR, name), { force: true })
+    const file = wallpaperPath(name)
+    if (file !== null) rmSync(file, { force: true })
   }
   writeIndex(entries.filter((item) => item.id !== id))
   res.writeHead(204)
@@ -376,6 +388,17 @@ export function apply(ctx) {
     kind: 'prefix',
     path: '/gemini-skin',
     handler: (req, res) => {
+      let rejection
+      try {
+        rejection = ctx.connection.requestRejection(req)
+      } catch {
+        rejection = 401
+      }
+      if (rejection !== undefined) {
+        res.statusCode = rejection
+        res.end()
+        return
+      }
       const url = new URL(req.url ?? '/', 'http://localhost')
       const path = url.pathname
 
@@ -414,7 +437,13 @@ export function apply(ctx) {
           return
         }
         const extension = extname(entry.poster).toLowerCase()
-        serveRange(req, res, join(WALLPAPER_DIR, entry.poster), MIME[extension] ?? 'image/jpeg')
+        const file = wallpaperPath(entry.poster)
+        if (file === null) {
+          res.writeHead(404)
+          res.end()
+          return
+        }
+        serveRange(req, res, file, MIME[extension] ?? 'image/jpeg')
         return
       }
 
@@ -440,8 +469,14 @@ export function apply(ctx) {
             res.end()
             return
           }
-          const extension = extname(String(entry.file ?? entry.name)).toLowerCase()
-          const file = join(WALLPAPER_DIR, String(entry.file ?? `${entry.id}${pickExtension(entry.name, entry.kind)}`))
+          const fileName = String(entry.file ?? `${entry.id}${pickExtension(entry.name, entry.kind)}`)
+          const extension = extname(fileName).toLowerCase()
+          const file = wallpaperPath(fileName)
+          if (file === null) {
+            res.writeHead(404)
+            res.end()
+            return
+          }
           serveRange(req, res, file, MIME[extension] ?? 'application/octet-stream')
           return
         }
