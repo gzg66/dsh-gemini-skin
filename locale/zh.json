@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gemini Aurora 皮肤",
-    "description": "只在深色模式生效的 Gemini Neural Expressive 风格皮肤：渐变星标、极光工作态、胶囊输入卡、活动卡和本地壁纸库（图片/MP4，自动生成 1080p 轻量副本）。切到浅色或停用插件即恢复原生界面；支持系统「减弱动效」偏好。",
+    "description": "只在深色模式生效的 Gemini 风格 DSH 皮肤：渐变星标、极光、胶囊输入卡、活动卡和本地壁纸库（图片/MP4，导入 4K/AV1 时自动生成 1080p 轻量副本）。设置入口：设置 → Gemini 皮肤；视频在窗口失焦时暂停。浅色模式保持原生，不修改布局。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

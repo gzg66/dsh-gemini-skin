@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gemini Aurora skin",
-    "description": "A dark-only Gemini Neural Expressive-inspired skin for the Web GUI: gradient sparkle, aurora working state, capsule composer, activity cards and a local wallpaper library (images/MP4, auto-generated 1080p light copies). Switch to light mode or turn the bundle off to get the native UI back. Motion follows the system reduced-motion preference.",
+    "description": "Dark-only Gemini-style DSH skin: gradient sparkle, aurora, capsule composer, activity cards and a local wallpaper library (images/MP4; automatic 1080p light copies for 4K/AV1 imports). Settings → Gemini 皮肤; videos pause off-focus. Light mode stays native; layout is unchanged.",
     "detail": "docs/DETAIL.md"
   }
 }
