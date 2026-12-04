@@ -1,0 +1,315 @@
+/* Gemini Aurora — glass material.
+ *
+ * The skin can wear four materials: off (flat dark), clear (tinted sheet,
+ * no blur), frosted (backdrop blur) and liquid (stronger blur + a Gemini
+ * specular edge). Large panels degrade to `clear` over a playing video unless
+ * the user forces blur, because backdrop-filter re-samples the video on every
+ * frame. Cards, composer and menus keep one small glass layer so the material
+ * still reads in the conversation.
+ *
+ * Code blocks, terminals and diff panes are deliberately left opaque.
+ */
+
+html[data-gemini-glass='clear'] {
+  --gm-glass-blur: 18px;
+  --gm-glass-sat: 140%;
+  --gm-glass-sheen: 0.05;
+  --gm-glass-brightness: 1;
+  --gm-glass-panel: rgba(18, 21, 26, 0.34);
+  --gm-glass-card: rgba(18, 21, 26, 0.52);
+  --gm-glass-menu: rgba(18, 21, 26, 0.58);
+  --gm-glass-composer: rgba(18, 21, 26, 0.76);
+  --gm-glass-composer-sat: 120%;
+  --gm-glass-composer-brightness: 0.60;
+  --gm-glass-border: rgba(255, 255, 255, 0.13);
+  --gm-glass-highlight: rgba(255, 255, 255, 0.18);
+  --gm-glass-shadow: rgba(0, 0, 0, 0.28);
+  --gm-glass-radius: 24px;
+  --gm-glass-radius-lg: 30px;
+}
+
+html[data-gemini-glass='frosted'] {
+  --gm-glass-blur: 22px;
+  --gm-glass-sat: 160%;
+  --gm-glass-sheen: 0.08;
+  --gm-glass-sat: 135%;
+  --gm-glass-brightness: 0.74;
+  --gm-glass-panel: rgba(18, 21, 26, 0.46);
+  --gm-glass-card: rgba(18, 21, 26, 0.64);
+  --gm-glass-menu: rgba(18, 21, 26, 0.68);
+  --gm-glass-composer: rgba(18, 21, 26, 0.84);
+  --gm-glass-composer-sat: 125%;
+  --gm-glass-composer-brightness: 0.55;
+  --gm-glass-border: rgba(255, 255, 255, 0.14);
+  --gm-glass-highlight: rgba(255, 255, 255, 0.18);
+  --gm-glass-shadow: rgba(0, 0, 0, 0.30);
+  --gm-glass-radius: 24px;
+  --gm-glass-radius-lg: 30px;
+}
+
+html[data-gemini-glass='liquid'] {
+  --gm-glass-blur: 30px;
+  --gm-glass-sat: 185%;
+  --gm-glass-sheen: 0.13;
+  --gm-glass-sat: 150%;
+  --gm-glass-brightness: 0.70;
+  --gm-glass-panel: rgba(18, 21, 26, 0.42);
+  --gm-glass-card: rgba(18, 21, 26, 0.60);
+  --gm-glass-menu: rgba(18, 21, 26, 0.62);
+  --gm-glass-composer: rgba(18, 21, 26, 0.78);
+  --gm-glass-composer-sat: 135%;
+  --gm-glass-composer-brightness: 0.52;
+  --gm-glass-border: rgba(255, 255, 255, 0.18);
+  --gm-glass-highlight: rgba(255, 255, 255, 0.24);
+  --gm-glass-shadow: rgba(0, 0, 0, 0.38);
+  --gm-glass-radius: 26px;
+  --gm-glass-radius-lg: 32px;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) {
+  --gm-glass-sheen-layer: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, var(--gm-glass-sheen)) 0%,
+    rgba(255, 255, 255, 0) 34%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  --gm-glass-panel-fill:
+    var(--gm-glass-sheen-layer),
+    linear-gradient(var(--gm-glass-panel), var(--gm-glass-panel));
+  --gm-glass-card-fill:
+    var(--gm-glass-sheen-layer),
+    linear-gradient(var(--gm-glass-card), var(--gm-glass-card));
+  --gm-glass-menu-fill:
+    var(--gm-glass-sheen-layer),
+    linear-gradient(var(--gm-glass-menu), var(--gm-glass-menu));
+}
+
+/* The composer ring token lives on body; resolve this fill there so the
+   conic border gradient is inherited by the card. */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] {
+  --gm-glass-composer-fill:
+    var(--gm-glass-sheen-layer) padding-box,
+    linear-gradient(var(--gm-glass-composer), var(--gm-glass-composer)) padding-box,
+    var(--gemini-ring) border-box;
+}
+
+/* ---------------- large surfaces: side columns, header, commit page ------- */
+html:is([data-gemini-glass-large='clear'], [data-gemini-glass-large='frosted'], [data-gemini-glass-large='liquid']) body[data-ds-dark-theme] :is(
+  [class*='sidebarCol'],
+  [data-phase] header[class*='header'],
+  [class*='rightbarCol'],
+  [class*='dshgc-root']
+) {
+  background: var(--gm-glass-panel-fill) !important;
+  border-color: var(--gm-glass-border) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--gm-glass-border),
+    inset 0 1px 0 var(--gm-glass-highlight) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:is([data-gemini-glass-large='frosted'], [data-gemini-glass-large='liquid']) body[data-ds-dark-theme] :is(
+  [class*='sidebarCol'],
+  [data-phase] header[class*='header'],
+  [class*='rightbarCol'],
+  [class*='dshgc-root']
+) {
+  -webkit-backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+  backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+}
+
+/* Keep one glass layer per column: remove the native fills underneath. */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is(
+  [class*='sidebarCol'] [class*='root'],
+  [class*='sidebarCol'] [class*='scrollRegion'],
+  [class*='sidebarCol'] [class*='scrollArea'],
+  [class*='rightbarCol'] [class*='root'],
+  [class*='rightbarCol'] [class*='emptyTabHost'],
+  [class*='rightbarCol'] [class*='tabStrip'],
+  [class*='rightbarCol'] [class*='LKG_page'],
+  [class*='rightbarCol'] [class*='LKG_body'],
+  [class*='rightbarCol'] [class*='LKG_content'],
+  [class*='rightbarCol'] [class*='FilesBody'],
+  [class*='rightbarCol'] [class*='FileTree'],
+  [class*='dshgc-root'] [class*='previewcol'],
+  [class*='dshgc-root'] [class*='section-head'],
+  [class*='centerCol'],
+  [class*='mainPanel'],
+  [data-phase],
+  [class*='scrollBody'],
+  [data-conversation-region='chat'],
+  [data-composer-seat]
+) {
+  background: transparent !important;
+}
+
+/* ---------------- cards ---------------- */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is(
+  [data-chat-flow-kind='user'] [class*='userStack'],
+  [data-chat-flow-kind='steering'] [class*='userStack'],
+  [data-chat-flow-kind='tool-call'],
+  [data-chat-flow-kind='command'],
+  [data-chat-flow-kind='command-input'],
+  [class*='thinkBody'],
+  [role='dialog'],
+  .gm-card
+) {
+  background: var(--gm-glass-card-fill) !important;
+  border-color: var(--gm-glass-border) !important;
+  border-radius: var(--gm-glass-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--gm-glass-border),
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 12px 32px var(--gm-glass-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-gemini-glass]:is([data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is(
+  [role='dialog'],
+  .gm-card
+) {
+  -webkit-backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+  backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+}
+
+/* Short activity cards follow the large-surface rule: frosted over a still
+   background, clear over a playing video unless blur is forced. */
+html:is([data-gemini-glass-large='frosted'], [data-gemini-glass-large='liquid']) body[data-ds-dark-theme] :is(
+  [data-chat-flow-kind='user'] [class*='userStack'],
+  [data-chat-flow-kind='steering'] [class*='userStack'],
+  [data-chat-flow-kind='tool-call'],
+  [data-chat-flow-kind='command'],
+  [data-chat-flow-kind='command-input'],
+  [class*='thinkBody']
+) {
+  -webkit-backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+  backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+}
+
+/* The reading card is tall: treat it as a large surface and drop its blur
+   over video, while still tinting it as glass. */
+html:is([data-gemini-glass-large='clear'], [data-gemini-glass-large='frosted'], [data-gemini-glass-large='liquid']) body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] {
+  background: var(--gm-glass-card-fill) !important;
+  border-color: var(--gm-glass-border) !important;
+  border-radius: var(--gm-glass-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--gm-glass-border),
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 12px 32px var(--gm-glass-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:is([data-gemini-glass-large='frosted'], [data-gemini-glass-large='liquid']) body[data-ds-dark-theme] [data-chat-flow-kind='assistant-step'] {
+  -webkit-backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+  backdrop-filter: blur(var(--gm-glass-blur)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+}
+
+/* ---------------- menus, listboxes, dialogs ---------------- */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is([role='menu'], [role='listbox']) {
+  background: var(--gm-glass-menu-fill) !important;
+  border: 1px solid var(--gm-glass-border) !important;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px var(--gm-glass-border),
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 20px 54px var(--gm-glass-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:is([data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is([role='menu'], [role='listbox']) {
+  -webkit-backdrop-filter: blur(calc(var(--gm-glass-blur) + 4px)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+  backdrop-filter: blur(calc(var(--gm-glass-blur) + 4px)) saturate(var(--gm-glass-sat)) brightness(var(--gm-glass-brightness)) !important;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] [role='dialog'] {
+  border: 1px solid var(--gm-glass-border) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--gm-glass-border),
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 30px 90px var(--gm-glass-shadow) !important;
+}
+
+/* ---------------- composer: the one hero glass piece ---------------- */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] [data-composer-card] {
+  background: var(--gm-glass-composer-fill) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--gm-glass-radius-lg);
+  box-shadow:
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 18px 48px var(--gm-glass-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html:is([data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] [data-composer-card] {
+  -webkit-backdrop-filter: blur(calc(var(--gm-glass-blur) + 2px)) saturate(var(--gm-glass-composer-sat)) brightness(var(--gm-glass-composer-brightness)) !important;
+  backdrop-filter: blur(calc(var(--gm-glass-blur) + 2px)) saturate(var(--gm-glass-composer-sat)) brightness(var(--gm-glass-composer-brightness)) !important;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] [data-composer-card]:hover,
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] [data-composer-card]:focus-within {
+  background: var(--gm-glass-composer-fill) !important;
+  box-shadow:
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 18px 48px var(--gm-glass-shadow),
+    0 0 0 1px rgba(120, 140, 250, 0.16),
+    0 0 34px rgba(99, 102, 241, 0.16) !important;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid'])[data-dsh-gemini-busy] body[data-ds-dark-theme] [data-composer-card] {
+  background: var(--gm-glass-composer-fill) !important;
+  box-shadow:
+    inset 0 1px 0 var(--gm-glass-highlight),
+    0 18px 48px var(--gm-glass-shadow),
+    0 0 0 1px rgba(130, 145, 255, 0.18),
+    0 0 36px rgba(99, 102, 241, 0.22) !important;
+}
+
+/* ---------------- ambient backdrop when no wallpaper is set ---------------- */
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']):not([data-dsh-gemini-wallpaper]):not([data-dsh-gemini-wallpaper-video]) body[data-ds-dark-theme]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 70% at 20% 8%, rgba(66, 133, 244, 0.34), transparent 70%),
+    radial-gradient(48% 66% at 68% 0%, rgba(155, 114, 203, 0.28), transparent 72%),
+    radial-gradient(42% 58% at 90% 22%, rgba(217, 101, 112, 0.20), transparent 70%),
+    #131314;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']):not([data-dsh-gemini-wallpaper]):not([data-dsh-gemini-wallpaper-video]) body[data-ds-dark-theme] #root {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']):not([data-dsh-gemini-wallpaper]):not([data-dsh-gemini-wallpaper-video]) body[data-ds-dark-theme] [class*='frame'] {
+  background: transparent !important;
+}
+
+/* ---------------- iOS continuous corners where supported ---------------- */
+@supports (corner-shape: squircle) {
+  html:is([data-gemini-glass='clear'], [data-gemini-glass='frosted'], [data-gemini-glass='liquid']) body[data-ds-dark-theme] :is(
+    [data-composer-card],
+    [role='menu'],
+    [role='listbox'],
+    [role='dialog'],
+    [data-chat-flow-kind='assistant-step'],
+    [data-chat-flow-kind='user'] [class*='userStack'],
+    [data-chat-flow-kind='steering'] [class*='userStack'],
+    [data-chat-flow-kind='tool-call'],
+    [data-chat-flow-kind='command'],
+    [data-chat-flow-kind='command-input'],
+    [class*='thinkBody'],
+    .gm-card
+  ) {
+    corner-shape: squircle;
+  }
+}

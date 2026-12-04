@@ -529,3 +529,18 @@ html:is([data-dsh-gemini-wallpaper], [data-dsh-gemini-wallpaper-video]) [class*=
   opacity: 0.55;
   cursor: default;
 }
+
+/* Four-way segments (motion + glass) need room on narrow settings pages. */
+@media (max-width: 760px) {
+  .gm-row {
+    flex-wrap: wrap;
+  }
+
+  .gm-row .gm-seg {
+    width: 100%;
+  }
+
+  .gm-seg button {
+    flex: 1;
+  }
+}

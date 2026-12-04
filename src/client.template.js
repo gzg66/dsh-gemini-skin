@@ -15,6 +15,8 @@ window.__ModuleLoader__.load({
     const SETTINGS_KEY = 'dsh-gemini:settings:v1';
     const DEFAULT_SETTINGS = Object.freeze({
       motion: 'full',
+      glass: 'frosted',
+      glassVideo: false,
       aurora: 70,
       wallpaper: null,
       wallpaperOpacity: 35,
@@ -302,6 +304,15 @@ window.__ModuleLoader__.load({
       root.toggleAttribute('data-dsh-gemini-wallpaper', kind === 'image')
       root.toggleAttribute('data-dsh-gemini-wallpaper-video', kind === 'video')
 
+      const glass = ['off', 'clear', 'frosted', 'liquid'].includes(settings.glass) ? settings.glass : 'frosted'
+      // Large surfaces lose their blur over a playing video unless the user
+      // forces it; cards, composer and menus keep their small glass layer.
+      const largeGlass = (glass === 'frosted' || glass === 'liquid') && kind === 'video' && settings.glassVideo !== true
+        ? 'clear'
+        : glass
+      root.setAttribute('data-gemini-glass', glass)
+      root.setAttribute('data-gemini-glass-large', largeGlass)
+
       if (kind === null) {
         root.style.removeProperty('--gemini-wallpaper-image')
         root.style.removeProperty('--gemini-wallpaper-veil')
@@ -329,6 +340,8 @@ window.__ModuleLoader__.load({
       root.removeAttribute('data-dsh-gemini-wallpaper')
       root.removeAttribute('data-dsh-gemini-wallpaper-video')
       root.removeAttribute('data-gemini-paused')
+      root.removeAttribute('data-gemini-glass')
+      root.removeAttribute('data-gemini-glass-large')
       root.style.removeProperty('--gemini-aurora-strength')
       root.style.removeProperty('--gemini-wallpaper-image')
       root.style.removeProperty('--gemini-wallpaper-veil')
@@ -480,7 +493,7 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'gm-settings' },
         h('div', { className: 'gm-settings-head' },
           h('h2', null, 'Gemini 皮肤'),
-          h('p', null, '深色 Gemini 外观、动效强度与本地壁纸。壁纸存放在插件目录的 wallpapers/ 下，设置只保存在当前浏览器。')),
+          h('p', null, '深色 Gemini 外观、玻璃材质、动效强度与本地壁纸。壁纸存放在插件目录的 wallpapers/ 下，设置只保存在当前浏览器。')),
         h('section', { className: 'gm-card' },
           h('h3', null, '动效'),
           h('div', { className: 'gm-row' },
@@ -492,6 +505,29 @@ window.__ModuleLoader__.load({
               options: [['full', '完整'], ['soft', '轻柔'], ['off', '关闭']],
               onChange: (motion) => update({ motion }),
             }))),
+        h('section', { className: 'gm-card' },
+          h('h3', null, '玻璃质感'),
+          h('div', { className: 'gm-row' },
+            h('div', { className: 'gm-row-label' },
+              h('b', null, '材质'),
+              h('span', null, '通透：只加半透明底色与高光边，无模糊最省；磨砂：面板和卡片带背景模糊；液态：更强的模糊、圆角与 Gemini 高光边。')),
+            h(Seg, {
+              value: settings.glass,
+              options: [['off', '关闭'], ['clear', '通透'], ['frosted', '磨砂'], ['liquid', '液态']],
+              onChange: (glass) => update({ glass }),
+            })),
+          (settings.glass === 'frosted' || settings.glass === 'liquid')
+            ? h('div', { className: 'gm-row' },
+                h('div', { className: 'gm-row-label' },
+                  h('b', null, '视频壁纸'),
+                  h('span', null, '默认让侧栏、顶栏、右栏和提交页改为通透底，输入卡/菜单/弹层仍保留磨砂。')),
+                h(Seg, {
+                  value: settings.glassVideo === true ? 'force' : 'auto',
+                  options: [['auto', '自动降级'], ['force', '视频也模糊']],
+                  onChange: (value) => update({ glassVideo: value === 'force' }),
+                }))
+            : null,
+          h('p', { className: 'gm-note' }, '「视频也模糊」会让大面积面板每帧重新采样视频，GPU 开销明显；默认自动降级。代码块、终端和 diff 面板始终保留深色底。')),
         h('section', { className: 'gm-card' },
           h('h3', null, '首页极光'),
           h('div', { className: 'gm-row' },

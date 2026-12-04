@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const order = ['fonts', 'tokens', 'chrome', 'chat', 'hero', 'composer', 'settings', 'motion']
+const order = ['fonts', 'tokens', 'chrome', 'chat', 'hero', 'composer', 'settings', 'glass', 'motion']
 let css = order
   .map(name => readFileSync(join(root, 'src', 'styles', `${name}.css`), 'utf8'))
   .join('\n')

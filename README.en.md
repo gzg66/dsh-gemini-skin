@@ -12,6 +12,7 @@ A dark-only Gemini Neural Expressive-inspired skin plugin for the DeepSeek Harne
 ## Features
 
 - **Gemini-style surface**: gradient four-point sparkle, aurora hero, 28 px capsule composer, tonal activity cards, Google-stack font fallback.
+- **Glass material**: off / clear / frosted / liquid. Default frosted; large panels automatically fall back to clear over a video wallpaper, while the composer, menus and overlays keep their blur. Full blur over video can be forced.
 - **Dark only**: every rule is scoped to `body[data-ds-dark-theme]`; light mode stays native DSH.
 - **Local wallpaper library**: images (JPG/PNG/WebP/GIF/AVIF) and MP4/WebM; history, opacity, delete, dedupe; files stay in the plugin's `wallpapers/` folder.
 - **Automatic video lightening**: importing a 4K/AV1 video uses an optional local ffmpeg to create a 1080p H.264 copy and poster, which is played instead of the source.
@@ -45,10 +46,11 @@ A newly inserted plugin row may need a DSH restart; after that a page reload loa
 
 1. Open **Settings → Gemini 皮肤**.
 2. **Motion**: `完整` / `轻柔` / `关闭`; `关闭` stops decorative motion and the video wallpaper.
-3. **Aurora**: adjusts the blue/violet/pink glow on the empty home page.
-4. **Current wallpaper**: pick an image or MP4, set opacity, remove it.
-5. **History**: click a poster to apply it again; deleting an entry removes its files from disk.
-6. Decorative motion and the video pause when the window loses focus or the tab is hidden, and resume when you return.
+3. **Glass**: `关闭` / `通透` / `磨砂` / `液态`. Default frosted; large panels degrade automatically over video, with a “video also blurs” switch.
+4. **Aurora**: adjusts the blue/violet/pink glow on the empty home page.
+5. **Current wallpaper**: pick an image or MP4, set opacity, remove it.
+6. **History**: click a poster to apply it again; deleting an entry removes its files from disk.
+7. Decorative motion and the video pause when the window loses focus or the tab is hidden, and resume when you return.
 
 Wallpapers live in the plugin's `wallpapers/` folder with metadata in `wallpapers/index.json`; settings are stored in the current browser's `localStorage`. The folder is git-ignored and not part of the repository.
 
@@ -67,6 +69,7 @@ The skin is a long-lived stylesheet over a long-lived page, so the budget is “
 - Remaining loops are transform/opacity only and pause on window blur/tab hide.
 - Settings history renders poster images, never a `<video>` thumbnail.
 - A 1080p H.264 wallpaper variant brings the video cost from several cores to well under one.
+- Glass defaults to frosted with large panels auto-degraded over video; wide `backdrop-filter` only runs on still backgrounds or when blur is forced, avoiding a per-frame video resample.
 
 ### ffmpeg for video optimization
 
@@ -116,6 +119,7 @@ wallpapers/              runtime wallpaper folder (git-ignored)
 - No light palette yet.
 - Videos longer than 20 s, or imported on a machine without ffmpeg, keep their original resolution; use the command above to optimize manually.
 - DSH's long-session chat tree is the host's own cost; this bundle adds no DOM or per-frame work to it.
+- Forcing full-surface blur over a video wallpaper (“video also blurs”) adds significant GPU cost; the default degrades automatically.
 
 ## Uninstall
 

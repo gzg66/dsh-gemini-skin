@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gemini Aurora skin",
-    "description": "Dark-only Gemini-style DSH skin: gradient sparkle, aurora, capsule composer, activity cards and a local wallpaper library (images/MP4; automatic 1080p light copies for 4K/AV1 imports). Settings → Gemini 皮肤; videos pause off-focus. Light mode stays native; layout is unchanged.",
+    "description": "Dark-only Gemini-style DSH skin: gradient sparkle, aurora, capsule composer, activity cards, a glass material (off/clear/frosted/liquid, frosted by default with automatic video degradation) and a local wallpaper library. Settings → Gemini 皮肤; videos pause off-focus. Light mode stays native; layout is unchanged.",
     "detail": "docs/DETAIL.md"
   }
 }
