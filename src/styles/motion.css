@@ -18,6 +18,13 @@
   to { background-position: -220% 50%; }
 }
 
+/* Running frame breathing: opacity only, so the masked ring on a tall
+   reasoning body stays on the compositor instead of repainting each frame. */
+@keyframes gemini-frame-breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
 @keyframes gemini-aurora-drift {
   0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); opacity: 0.55; }
   50% { transform: translate3d(1%, 1.5%, 0) scale(1.06); opacity: 0.75; }
@@ -49,7 +56,8 @@ html[data-gemini-paused] body[data-ds-dark-theme] [class*='brandMark']::before,
 html[data-gemini-paused] body[data-ds-dark-theme] [data-phase='hero'] [class*='fishHitbox']::before,
 html[data-gemini-paused] body[data-ds-dark-theme] [data-phase='hero']::before,
 html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
-html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before {
+html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before,
+html[data-gemini-paused] body[data-ds-dark-theme] [data-variant='think'][data-state='running'] [class*='thinkBody']::before {
   animation-play-state: paused !important;
 }
 
@@ -59,6 +67,7 @@ html[data-gemini-paused] body[data-ds-dark-theme] [data-chat-flow-kind='command'
   html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='hero']::before,
   html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
   html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before,
+  html[data-dsh-gemini] body[data-ds-dark-theme] [data-variant='think'][data-state='running'] [class*='thinkBody']::before,
   html[data-dsh-gemini] body[data-ds-dark-theme] [role='menu'],
   html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind] {
     animation: none !important;

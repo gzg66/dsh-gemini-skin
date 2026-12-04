@@ -273,6 +273,8 @@ html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-phase='hero']::bef
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [class*='summary'][data-streaming],
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::before,
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']::after,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind='command']::before,
+html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-variant='think'][data-state='running'] [class*='thinkBody']::before,
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-composer-card],
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [data-chat-flow-kind],
 html[data-gemini-motion='off'] body[data-ds-dark-theme] [role='menu'] {

@@ -174,6 +174,7 @@ html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']
 
 /* ---------------- thinking / reasoning ---------------- */
 html[data-dsh-gemini] body[data-ds-dark-theme] [class*='thinkBody'] {
+  position: relative;
   border-radius: 14px;
   border: 1px solid #2a2b2e;
   background: #1a1b1d;
@@ -245,22 +246,47 @@ html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='command-inp
   background: #1d1e20;
 }
 
-/* While the turn runs, every command row keeps a faint Gemini gradient edge;
-   the latest row carries the brighter sweep. */
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='active']:has([data-sending]) [data-chat-flow-kind='command'] {
-  border-color: #343b4a;
+/* A command row is framed only while its own command is running. */
+html[data-dsh-gemini] body[data-ds-dark-theme] :is(
+  [data-chat-flow-kind='command']:has([data-state='running']),
+  [data-chat-flow-kind='command'][data-state='running'],
+  [data-chat-flow-kind='command-input']:has([data-state='running'])
+) {
+  border-color: #3a4252;
 }
 
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-phase='active']:has([data-sending]) [data-chat-flow-kind='command']::before {
+
+/* Running commands, tool calls and reasoning boxes get the full Gemini frame,
+   not a top-only bar. The frame is a masked pseudo-element; the breathing is
+   opacity-only so a tall reasoning body does not repaint its gradient every
+   frame. Border color stays static under the breathing light. */
+html[data-dsh-gemini] body[data-ds-dark-theme] [data-variant='think'][data-state='running'] [class*='thinkBody'] {
+  border-color: #3a4252;
+}
+
+html[data-dsh-gemini] body[data-ds-dark-theme] :is(
+  [data-chat-flow-kind='command']:has([data-state='running']),
+  [data-chat-flow-kind='command'][data-state='running'],
+  [data-chat-flow-kind='command-input']:has([data-state='running']),
+  [data-chat-flow-kind='tool-call']:has([data-state='running']),
+  [data-chat-flow-kind='tool-call'][data-state='running'],
+  [data-chat-flow-kind='tool-call']:has([data-state='preparing']),
+  [data-chat-flow-kind='tool-call'][data-state='preparing'],
+  [data-variant='think'][data-state='running'] [class*='thinkBody']
+)::before {
   content: '';
   position: absolute;
-  inset: -1px -1px auto -1px;
-  height: 2px;
-  border-radius: 12px 12px 0 0;
-  background: linear-gradient(90deg, #4285f4, #9b72cb 45%, #d96570 75%, #4285f4);
-  background-size: 220% 100%;
-  animation: gemini-progress 2.2s linear infinite;
-  opacity: 0.85;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: var(--gemini-ring);
+  opacity: 0.95;
+  animation: gemini-frame-breathe 1.9s ease-in-out infinite;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 /* A touch of Google tracking on the reading column. */
@@ -296,20 +322,6 @@ html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']
   border-color: #3a4252;
 }
 
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='running'])::before,
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='running']::before,
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call']:has([data-state='preparing'])::before,
-html[data-dsh-gemini] body[data-ds-dark-theme] [data-chat-flow-kind='tool-call'][data-state='preparing']::before {
-  content: '';
-  position: absolute;
-  inset: -1px -1px auto -1px;
-  height: 2px;
-  border-radius: 14px 14px 0 0;
-  background: linear-gradient(90deg, #4285f4, #9b72cb 45%, #d96570 75%, #4285f4);
-  background-size: 220% 100%;
-  animation: gemini-progress 2.2s linear infinite;
-  opacity: 0.95;
-}
 
 
 /* ---------- Assistant markdown: colour and hierarchy ---------- */
